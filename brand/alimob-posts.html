@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قوالب بوستات AliMOB</title>
+<meta name="claude:search" content="قوالب بوستات سوشيال ميديا لمتجر AliMOB بالأسود والأخضر الليموني: عرض منتج، خصم، وصل حديثًا، نصيحة، وستوري. تكتب النص والسعر وتشوف البوست يتغير في نفس اللحظة. Social media post templates, Instagram post maker.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Archivo+Black&display=swap" rel="stylesheet">
+<style>
+/* VOICE: سريع وواثق، بوستات بتتقري في ثانية
+   IDEA: لوحة إعلانات مضيئة بالليل، إشارة خضرا على أسود
+   PICTURE: البوستات نفسها، كبيرة وجاهزة
+   COLOUR and TYPE: أسود #111، أخضر #A6E632/#7FB02B/#5A7D22، أبيض؛ Cairo + Archivo Black
+   LAYOUT: محرر نص فوق، والبوستات تحته في شبكة */
+:root{color-scheme:light dark;--bg:light-dark(#f3f6ec,#0c0c0c);--ink:light-dark(#111,#f2f2f2);--card:light-dark(#fff,#181a15);--line:light-dark(#dfe4d3,#2c3025);--mute:light-dark(#4f5545,#a9b09a);--g1:#a6e632;--g2:#7fb02b;--g3:#5a7d22}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Cairo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+h1{font-size:clamp(30px,4.5vw,46px);line-height:1.1;margin:0 0 6px;text-wrap:balance}
+.lat{font-family:"Archivo Black","Arial Black",sans-serif;direction:ltr;unicode-bidi:isolate}
+.mute{color:var(--mute)}
+.ed{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:18px}
+label{font-size:14px;color:var(--mute);display:grid;gap:4px}
+input{font:16px Cairo,sans-serif;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input:focus-visible,button:focus-visible{outline:3px solid var(--g1);outline-offset:2px}
+button{font:inherit;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--g1);color:#111;font-weight:700;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:22px;margin-top:26px;align-items:start}
+figure{margin:0}figcaption{margin-top:8px;display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.post{container-type:inline-size;aspect-ratio:1;border-radius:14px;overflow:hidden;position:relative;background:#111;color:#fff;box-shadow:0 14px 34px #0004}
+.post.st{aspect-ratio:9/16}
+.post svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.p{position:absolute;inset:0;padding:7cqw;display:flex;flex-direction:column}
+.tag{font-family:"Archivo Black",sans-serif;letter-spacing:.3em;color:var(--g1);font-size:3cqw;direction:ltr}
+.brand{display:flex;align-items:center;gap:2.4cqw;direction:ltr}
+.brand b{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:5cqw}
+.big{font-weight:900;font-size:11cqw;line-height:1.1;margin:0;text-wrap:balance}
+.mid{font-weight:700;font-size:6cqw;line-height:1.25}
+.price{font-family:"Archivo Black",sans-serif;color:var(--g1);font-size:13cqw;line-height:1;direction:ltr}
+.old{font-family:"Archivo Black",sans-serif;font-size:5cqw;text-decoration:line-through;opacity:.55;direction:ltr}
+.pill{align-self:flex-start;background:var(--g1);color:#111;font-weight:900;border-radius:99px;padding:1.6cqw 4.6cqw;font-size:4.6cqw}
+.sp{flex:1}
+.ph{flex:1;margin:4cqw 0;border:.5cqw dashed #ffffff40;border-radius:4cqw;display:grid;place-items:center;font-size:3.6cqw;color:#ffffff90;background:#ffffff08}
+.pct{font-family:"Archivo Black",sans-serif;font-size:34cqw;line-height:.9;color:var(--g1);direction:ltr}
+.lite{background:var(--g1);color:#111}.lite .tag{color:#111}.lite .price{color:#111}
+.toast{position:fixed;bottom:20px;inset-inline-start:20px;background:#111;color:#fff;padding:10px 16px;border-radius:12px;opacity:0;transition:.2s}.toast.on{opacity:1}
+.tips{background:#111;color:#e6ead9}.tips li{margin-bottom:6px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="mark" viewBox="0 0 100 100"><g fill="none" stroke-linecap="round" stroke-width="8"><path d="M14 66a36 36 0 0 1 72 0" stroke="#5a7d22"/><path d="M28 66a22 22 0 0 1 44 0" stroke="#7fb02b"/><path d="M40 66a10 10 0 0 1 20 0" stroke="#a6e632"/></g><circle cx="50" cy="80" r="8" fill="#a6e632"/></symbol>
+ <symbol id="waves" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke-linecap="round"><circle cx="100" cy="0" r="40" stroke="#a6e63214" stroke-width="5"/><circle cx="100" cy="0" r="60" stroke="#7fb02b12" stroke-width="5"/><circle cx="100" cy="0" r="80" stroke="#5a7d2212" stroke-width="5"/></g></symbol>
+</defs></svg>
+
+<section class="band"><div class="in">
+ <h1>قوالب بوستات AliMOB</h1>
+ <p class="mute">اكتب بيانات المنتج هنا وكل البوستات هتتغير مع بعض. بعدين اعمل سكرين شوت للبوست، أو انسخ النص وظبّطه بنفس الشكل على Canva.</p>
+ <form class="ed" id="ed">
+  <label>اسم المنتج<input id="name" value="راوتر 4G هوائي"></label>
+  <label>السعر بعد الخصم<input id="price" value="1,250" inputmode="decimal"></label>
+  <label>السعر قبل الخصم<input id="old" value="1,650" inputmode="decimal"></label>
+  <label>نسبة الخصم<input id="pct" value="25" inputmode="numeric"></label>
+  <label>ميزة أساسية<input id="feat" value="نت سريع في كل أوضة"></label>
+  <label>آخر يوم للعرض<input id="until" value="الخميس"></label>
+ </form>
+ <p class="mute" style="font-size:14px">الأسعار والمنتج الموجودين أمثلة، غيّرهم ببياناتك.</p>
+
+ <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band tips"><div class="in">
+ <h2 style="margin-top:0">قواعد سريعة</h2>
+ <ul>
+  <li>الخلفية سودا في أغلب البوستات، والأخضر للسعر والخصم والزرار بس.</li>
+  <li>البوست الأخضر الفاتح مرة واحدة كل ٦–٩ بوستات عشان يكسر الصفحة ويلفت النظر.</li>
+  <li>صورة المنتج تتحط مكان المستطيل المتقطع: منتج مقصوص على خلفية سودا أو شفافة.</li>
+  <li>المقاسات: بوست مربع 1080×1080، بوست طولي 1080×1350، ستوري وريلز 1080×1920.</li>
+ </ul>
+</div></section>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brand=(c='')=>`<div class="brand"><svg width="9%" viewBox="0 0 100 100" style="width:9cqw;height:9cqw"><use href="#mark"/></svg><b style="${c}">AliMOB</b></div>`;
+const bg=`<svg class="bg" aria-hidden="true"><use href="#waves"/></svg>`;
+const T=[
+ {n:"عرض منتج",c:"1080×1080",cap:v=>`${v.name} 🔥\n${v.feat}\nالسعر ${v.price} ج.م بدل ${v.old}\n🚚 شحن لكل المحافظات · الدفع عند الاستلام\nاطلب دلوقتي من الرسائل`,
+  h:v=>`${bg}<div class="p">${brand()}<div class="ph">صورة المنتج</div><p class="mid">${v.name}</p><div style="display:flex;align-items:baseline;gap:3cqw;justify-content:space-between"><span class="price">${v.price} <small style="font-size:5cqw">EGP</small></span><span class="old">${v.old}</span></div></div>`},
+ {n:"خصم",c:"1080×1080",cap:v=>`خصم ${v.pct}% على ${v.name} ⚡\nالعرض لحد يوم ${v.until}\nابعتلنا رسالة واحجز قطعتك`,
+  h:v=>`${bg}<div class="p">${brand()}<div class="sp"></div><div class="pct">${v.pct}%</div><p class="big">خصم على ${v.name}</p><div class="sp"></div><span class="pill">لحد يوم ${v.until}</span></div>`},
+ {n:"وصل حديثًا",c:"1080×1080",lite:1,cap:v=>`وصل حديثًا ✨ ${v.name}\n${v.feat}\nبـ ${v.price} ج.م`,
+  h:v=>`<div class="p">${brand('color:#111')}<div class="sp"></div><p class="mid" style="opacity:.75">وصل حديثًا</p><p class="big">${v.name}</p><p class="mid">${v.feat}</p><div class="sp"></div><span class="price">${v.price} EGP</span></div>`},
+ {n:"نصيحة",c:"1080×1350",cap:v=>`نصيحة من AliMOB 💡\nحط الراوتر في مكان عالي ونص البيت، بعيد عن الحيطان والمعادن، والإشارة هتقوى في كل الأوض.\nسيّف البوست ده ✅`,
+  h:v=>`${bg}<div class="p">${brand()}<div class="sp"></div><span class="pill">نصيحة</span><p class="big" style="margin-top:4cqw">إشارة النت ضعيفة؟</p><p class="mid" style="font-weight:400;opacity:.9">حط الراوتر في مكان عالي في نص البيت، بعيد عن الحيطان والمعادن.</p><div class="sp"></div><span class="tag">ALWAYS CONNECTED</span></div>`,r:"4/5"},
+ {n:"ستوري",c:"1080×1920",st:1,cap:v=>`${v.name} بـ ${v.price} ج.م بس 🔥 اسحب لفوق أو ابعت رسالة`,
+  h:v=>`${bg}<div class="p" style="align-items:center;text-align:center">${brand()}<div class="ph" style="width:100%">صورة المنتج</div><p class="big">${v.name}</p><span class="old">${v.old} EGP</span><span class="price" style="margin:2cqw 0 6cqw">${v.price} EGP</span><span class="pill" style="align-self:center">ابعتلنا رسالة</span><div style="height:10cqw"></div><span class="tag">ALWAYS CONNECTED</span></div>`},
+ {n:"شكرًا لعملائنا",c:"1080×1080",cap:v=>`شكرًا لكل اللي وثق في AliMOB 💚\nطلبك بيوصل لحد باب البيت، والدفع عند الاستلام.`,
+  h:v=>`<div class="p" style="align-items:center;justify-content:center;text-align:center"><svg viewBox="0 0 100 100" style="width:42cqw;height:42cqw"><use href="#mark"/></svg><p class="big" style="margin-top:3cqw">شكرًا إنك معانا</p><p class="mid" style="font-weight:400;opacity:.85">طلبك بيوصل لحد باب البيت</p><div style="height:5cqw"></div><span class="lat" style="font-size:7cqw">AliMOB</span><span class="tag" style="margin-top:2cqw">ALWAYS CONNECTED</span></div>`},
+];
+const vals=()=>Object.fromEntries(['name','price','old','pct','feat','until'].map(k=>[k,esc($('#'+k).value.trim())]));
+const raw=()=>Object.fromEntries(['name','price','old','pct','feat','until'].map(k=>[k,$('#'+k).value.trim()]));
+const render=()=>{const v=vals();$('#grid').innerHTML=T.map((t,i)=>`<figure><div class="post${t.st?' st':''}${t.lite?' lite':''}" style="${t.r?'aspect-ratio:'+t.r:''}">${t.h(v)}</div><figcaption><span><b>${t.n}</b> · <span class="lat" style="font-family:inherit">${t.c}</span></span><button type="button" data-i="${i}">نسخ الكابشن</button></figcaption></figure>`).join('')};
+const KEY='alimob-post';
+try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');for(const k in s){const e=document.getElementById(k);if(e)e.value=s[k]}}catch(e){}
+render();
+$('#ed').addEventListener('input',()=>{render();try{localStorage.setItem(KEY,JSON.stringify(raw()))}catch(e){}});
+$('#ed').addEventListener('submit',e=>e.preventDefault());
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1500)};
+$('#grid').addEventListener('click',async e=>{const b=e.target.closest('button[data-i]');if(!b)return;try{await navigator.clipboard.writeText(T[+b.dataset.i].cap(raw()));toast('اتنسخ ✓')}catch(_){toast('النسخ مش متاح هنا')}});
+}
+</script>
+</body>
+</html>
