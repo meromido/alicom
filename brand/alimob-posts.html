@@ -40,7 +40,7 @@ figure{margin:0}figcaption{margin-top:8px;display:flex;justify-content:space-bet
 .old{font-family:"Archivo Black",sans-serif;font-size:5cqw;text-decoration:line-through;opacity:.55;direction:ltr}
 .pill{align-self:flex-start;background:var(--g1);color:#111;font-weight:900;border-radius:99px;padding:1.6cqw 4.6cqw;font-size:4.6cqw}
 .sp{flex:1}
-.ph{flex:1;margin:4cqw 0;border:.5cqw dashed #ffffff40;border-radius:4cqw;display:grid;place-items:center;font-size:3.6cqw;color:#ffffff90;background:#ffffff08}
+.ph img{width:100%;height:100%;object-fit:contain}.ph.has{border:0;background:none}.ph{overflow:hidden;flex:1;margin:4cqw 0;border:.5cqw dashed #ffffff40;border-radius:4cqw;display:grid;place-items:center;font-size:3.6cqw;color:#ffffff90;background:#ffffff08}
 .pct{font-family:"Archivo Black",sans-serif;font-size:34cqw;line-height:.9;color:var(--g1);direction:ltr}
 .lite{background:var(--g1);color:#111}.lite .tag{color:#111}.lite .price{color:#111}
 .toast{position:fixed;bottom:20px;inset-inline-start:20px;background:#111;color:#fff;padding:10px 16px;border-radius:12px;opacity:0;transition:.2s}.toast.on{opacity:1}
@@ -55,7 +55,7 @@ figure{margin:0}figcaption{margin-top:8px;display:flex;justify-content:space-bet
 
 <section class="band"><div class="in">
  <h1>قوالب بوستات AliMOB</h1>
- <p class="mute">اكتب بيانات المنتج هنا وكل البوستات هتتغير مع بعض. بعدين اعمل سكرين شوت للبوست، أو انسخ النص وظبّطه بنفس الشكل على Canva.</p>
+ <p class="mute">اكتب بيانات المنتج واختار صورته، وكل البوستات هتتغير مع بعض. بعدين اعمل سكرين شوت للبوست، أو انسخ النص وظبّطه بنفس الشكل على Canva.</p>
  <form class="ed" id="ed">
   <label>اسم المنتج<input id="name" value="راوتر 4G هوائي"></label>
   <label>السعر بعد الخصم<input id="price" value="1,250" inputmode="decimal"></label>
@@ -63,6 +63,7 @@ figure{margin:0}figcaption{margin-top:8px;display:flex;justify-content:space-bet
   <label>نسبة الخصم<input id="pct" value="25" inputmode="numeric"></label>
   <label>ميزة أساسية<input id="feat" value="نت سريع في كل أوضة"></label>
   <label>آخر يوم للعرض<input id="until" value="الخميس"></label>
+  <label>صورة المنتج<input id="img" type="file" accept="image/*" style="padding:8px"></label>
  </form>
  <p class="mute" style="font-size:14px">الأسعار والمنتج الموجودين أمثلة، غيّرهم ببياناتك.</p>
 
@@ -88,7 +89,7 @@ const brand=(c='')=>`<div class="brand"><svg width="9%" viewBox="0 0 100 100" st
 const bg=`<svg class="bg" aria-hidden="true"><use href="#waves"/></svg>`;
 const T=[
  {n:"عرض منتج",c:"1080×1080",cap:v=>`${v.name} 🔥\n${v.feat}\nالسعر ${v.price} ج.م بدل ${v.old}\n🚚 شحن لكل المحافظات · الدفع عند الاستلام\nاطلب دلوقتي من الرسائل`,
-  h:v=>`${bg}<div class="p">${brand()}<div class="ph">صورة المنتج</div><p class="mid">${v.name}</p><div style="display:flex;align-items:baseline;gap:3cqw;justify-content:space-between"><span class="price">${v.price} <small style="font-size:5cqw">EGP</small></span><span class="old">${v.old}</span></div></div>`},
+  h:v=>`${bg}<div class="p">${brand()}${IMG?`<div class="ph has"><img src="${IMG}" alt=""></div>`:`<div class="ph">صورة المنتج</div>`}<p class="mid">${v.name}</p><div style="display:flex;align-items:baseline;gap:3cqw;justify-content:space-between"><span class="price">${v.price} <small style="font-size:5cqw">EGP</small></span><span class="old">${v.old}</span></div></div>`},
  {n:"خصم",c:"1080×1080",cap:v=>`خصم ${v.pct}% على ${v.name} ⚡\nالعرض لحد يوم ${v.until}\nابعتلنا رسالة واحجز قطعتك`,
   h:v=>`${bg}<div class="p">${brand()}<div class="sp"></div><div class="pct">${v.pct}%</div><p class="big">خصم على ${v.name}</p><div class="sp"></div><span class="pill">لحد يوم ${v.until}</span></div>`},
  {n:"وصل حديثًا",c:"1080×1080",lite:1,cap:v=>`وصل حديثًا ✨ ${v.name}\n${v.feat}\nبـ ${v.price} ج.م`,
@@ -96,16 +97,18 @@ const T=[
  {n:"نصيحة",c:"1080×1350",cap:v=>`نصيحة من AliMOB 💡\nحط الراوتر في مكان عالي ونص البيت، بعيد عن الحيطان والمعادن، والإشارة هتقوى في كل الأوض.\nسيّف البوست ده ✅`,
   h:v=>`${bg}<div class="p">${brand()}<div class="sp"></div><span class="pill">نصيحة</span><p class="big" style="margin-top:4cqw">إشارة النت ضعيفة؟</p><p class="mid" style="font-weight:400;opacity:.9">حط الراوتر في مكان عالي في نص البيت، بعيد عن الحيطان والمعادن.</p><div class="sp"></div><span class="tag">ALWAYS CONNECTED</span></div>`,r:"4/5"},
  {n:"ستوري",c:"1080×1920",st:1,cap:v=>`${v.name} بـ ${v.price} ج.م بس 🔥 اسحب لفوق أو ابعت رسالة`,
-  h:v=>`${bg}<div class="p" style="align-items:center;text-align:center">${brand()}<div class="ph" style="width:100%">صورة المنتج</div><p class="big">${v.name}</p><span class="old">${v.old} EGP</span><span class="price" style="margin:2cqw 0 6cqw">${v.price} EGP</span><span class="pill" style="align-self:center">ابعتلنا رسالة</span><div style="height:10cqw"></div><span class="tag">ALWAYS CONNECTED</span></div>`},
+  h:v=>`${bg}<div class="p" style="align-items:center;text-align:center">${brand()}${IMG?`<div class="ph has" style="width:100%"><img src="${IMG}" alt=""></div>`:`<div class="ph" style="width:100%">صورة المنتج</div>`}<p class="big">${v.name}</p><span class="old">${v.old} EGP</span><span class="price" style="margin:2cqw 0 6cqw">${v.price} EGP</span><span class="pill" style="align-self:center">ابعتلنا رسالة</span><div style="height:10cqw"></div><span class="tag">ALWAYS CONNECTED</span></div>`},
  {n:"شكرًا لعملائنا",c:"1080×1080",cap:v=>`شكرًا لكل اللي وثق في AliMOB 💚\nطلبك بيوصل لحد باب البيت، والدفع عند الاستلام.`,
   h:v=>`<div class="p" style="align-items:center;justify-content:center;text-align:center"><svg viewBox="0 0 100 100" style="width:42cqw;height:42cqw"><use href="#mark"/></svg><p class="big" style="margin-top:3cqw">شكرًا إنك معانا</p><p class="mid" style="font-weight:400;opacity:.85">طلبك بيوصل لحد باب البيت</p><div style="height:5cqw"></div><span class="lat" style="font-size:7cqw">AliMOB</span><span class="tag" style="margin-top:2cqw">ALWAYS CONNECTED</span></div>`},
 ];
 const vals=()=>Object.fromEntries(['name','price','old','pct','feat','until'].map(k=>[k,esc($('#'+k).value.trim())]));
 const raw=()=>Object.fromEntries(['name','price','old','pct','feat','until'].map(k=>[k,$('#'+k).value.trim()]));
+let IMG='';
 const render=()=>{const v=vals();$('#grid').innerHTML=T.map((t,i)=>`<figure><div class="post${t.st?' st':''}${t.lite?' lite':''}" style="${t.r?'aspect-ratio:'+t.r:''}">${t.h(v)}</div><figcaption><span><b>${t.n}</b> · <span class="lat" style="font-family:inherit">${t.c}</span></span><button type="button" data-i="${i}">نسخ الكابشن</button></figcaption></figure>`).join('')};
 const KEY='alimob-post';
 try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');for(const k in s){const e=document.getElementById(k);if(e)e.value=s[k]}}catch(e){}
 render();
+$('#img').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{IMG=r.result;render()};r.readAsDataURL(f)});
 $('#ed').addEventListener('input',()=>{render();try{localStorage.setItem(KEY,JSON.stringify(raw()))}catch(e){}});
 $('#ed').addEventListener('submit',e=>e.preventDefault());
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1500)};
