@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>قوالب بوستات AliMOB</title>
-<meta name="claude:search" content="قوالب بوستات سوشيال ميديا لمتجر AliMOB بالأسود والأخضر الليموني: عرض منتج، خصم، وصل حديثًا، نصيحة، وستوري. تكتب النص والسعر وتشوف البوست يتغير في نفس اللحظة. Social media post templates, Instagram post maker.">
+<meta name="claude:search" content="قوالب بوستات سوشيال ميديا لمتجر AliMOB تقدر تغيّر ألوانها وكلامها، بالأسود والأخضر الليموني: عرض منتج، خصم، وصل حديثًا، نصيحة، وستوري. تكتب النص والسعر وتشوف البوست يتغير في نفس اللحظة. Social media post templates, Instagram post maker.">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Archivo+Black&display=swap" rel="stylesheet">
 <style>
 /* VOICE: سريع وواثق، بوستات بتتقري في ثانية
@@ -22,12 +22,15 @@ h1{font-size:clamp(30px,4.5vw,46px);line-height:1.1;margin:0 0 6px;text-wrap:bal
 .mute{color:var(--mute)}
 .ed{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:18px}
 label{font-size:14px;color:var(--mute);display:grid;gap:4px}
+input[type=color]{padding:4px;height:48px;cursor:pointer}
+.sel .post{outline:4px solid var(--g1);outline-offset:4px}
+[contenteditable]:focus{outline:2px dashed var(--g1)}
 input{font:16px Cairo,sans-serif;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 input:focus-visible,button:focus-visible{outline:3px solid var(--g1);outline-offset:2px}
 button{font:inherit;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--g1);color:#111;font-weight:700;cursor:pointer}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:22px;margin-top:26px;align-items:start}
 figure{margin:0}figcaption{margin-top:8px;display:flex;justify-content:space-between;gap:8px;font-size:14px}
-.post{container-type:inline-size;aspect-ratio:1;border-radius:14px;overflow:hidden;position:relative;background:#111;color:#fff;box-shadow:0 14px 34px #0004}
+.post{cursor:pointer;container-type:inline-size;aspect-ratio:1;border-radius:14px;overflow:hidden;position:relative;background:#111;color:#fff;box-shadow:0 14px 34px #0004}
 .post.st{aspect-ratio:9/16}
 .post svg.bg{position:absolute;inset:0;width:100%;height:100%}
 .p{position:absolute;inset:0;padding:7cqw;display:flex;flex-direction:column}
@@ -38,7 +41,7 @@ figure{margin:0}figcaption{margin-top:8px;display:flex;justify-content:space-bet
 .mid{font-weight:700;font-size:6cqw;line-height:1.25}
 .price{font-family:"Archivo Black",sans-serif;color:var(--g1);font-size:13cqw;line-height:1;direction:ltr}
 .old{font-family:"Archivo Black",sans-serif;font-size:5cqw;text-decoration:line-through;opacity:.55;direction:ltr}
-.pill{align-self:flex-start;background:var(--g1);color:#111;font-weight:900;border-radius:99px;padding:1.6cqw 4.6cqw;font-size:4.6cqw}
+.pill{align-self:flex-start;background:var(--g1);color:var(--pb,#111);font-weight:900;border-radius:99px;padding:1.6cqw 4.6cqw;font-size:4.6cqw}
 .sp{flex:1}
 .ph img{width:100%;height:100%;object-fit:contain}.ph.has{border:0;background:none}.ph{overflow:hidden;flex:1;margin:4cqw 0;border:.5cqw dashed #ffffff40;border-radius:4cqw;display:grid;place-items:center;font-size:3.6cqw;color:#ffffff90;background:#ffffff08}
 .pct{font-family:"Archivo Black",sans-serif;font-size:34cqw;line-height:.9;color:var(--g1);direction:ltr}
@@ -63,8 +66,22 @@ figure{margin:0}figcaption{margin-top:8px;display:flex;justify-content:space-bet
   <label>نسبة الخصم<input id="pct" value="25" inputmode="numeric"></label>
   <label>ميزة أساسية<input id="feat" value="نت سريع في كل أوضة"></label>
   <label>آخر يوم للعرض<input id="until" value="الخميس"></label>
+  <label>رقم الأوردرات<input id="phone" inputmode="tel" placeholder="اكتب رقمك"></label>
   <label>صورة المنتج<input id="img" type="file" accept="image/*" style="padding:8px"></label>
  </form>
+ <div class="ed" id="col">
+  <p style="grid-column:1/-1;margin:0"><b>ألوان البوست المختار:</b> <span id="seln"></span> <span class="mute">· دوس على أي بوست تحت عشان تختاره</span></p>
+  <label>الخلفية<input type="color" id="cbg"></label>
+  <label>الكتابة<input type="color" id="cink"></label>
+  <label>السعر والزراير<input type="color" id="cacc"></label>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:end;grid-column:1/-1">
+   <button type="button" data-p="#111111,#ffffff,#a6e632">أسود</button>
+   <button type="button" data-p="#ffffff,#111111,#5a7d22" style="background:#fff;border:1px solid var(--line)">أبيض</button>
+   <button type="button" data-p="#a6e632,#111111,#111111">أخضر</button>
+   <button type="button" data-p="#5a7d22,#ffffff,#a6e632" style="background:#5a7d22;color:#fff">زيتي</button>
+  </div>
+  <p class="mute" style="grid-column:1/-1;margin:0;font-size:14px">وتقدر تدوس على أي كلام جوه البوست وتعدّله بإيدك. تعديل الخانات اللي فوق بيرجّع الكلام زي ما كان.</p>
+ </div>
  <p class="mute" style="font-size:14px">الأسعار والمنتج الموجودين أمثلة، غيّرهم ببياناتك.</p>
 
  <div class="grid" id="grid"></div>
@@ -88,12 +105,14 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const brand=(c='')=>`<div class="brand"><svg width="9%" viewBox="0 0 100 100" style="width:9cqw;height:9cqw"><use href="#mark"/></svg><b style="${c}">AliMOB</b></div>`;
 const bg=`<svg class="bg" aria-hidden="true"><use href="#waves"/></svg>`;
 const T=[
+ {n:"كرت منتج",c:"1080×1920",st:1,col:["#ffffff","#111111","#5a7d22"],cap:v=>`${v.name}\nالسعر ${v.price} ج.م${v.phone?`\n📞 للأوردرات: ${v.phone}`:''}\n🚚 شحن لكل المحافظات · الدفع عند الاستلام`,
+  h:v=>`<div class="p"><div style="display:grid;width:fit-content;direction:ltr;align-self:flex-end"><svg viewBox="0 0 100 100" style="width:16cqw;height:16cqw;justify-self:center;margin-bottom:-3cqw"><use href="#mark"/></svg><span class="lat" style="font-size:12cqw;line-height:1">AliMOB</span><span class="tag" style="font-size:2.6cqw;justify-self:center;color:var(--g3)">ALWAYS CONNECTED</span></div>${IMG?`<div class="ph has"><img src="${IMG}" alt=""></div>`:`<div class="ph" style="border-color:#8884;color:#8888">صورة المنتج</div>`}<p class="mid" style="text-align:center;font-weight:900">${v.name}</p>${v.phone?`<p class="mid" style="text-align:center;font-size:5cqw;margin:2cqw 0 0">📞 للأوردرات: <span class="lat" style="font-family:inherit;font-weight:900">${v.phone}</span></p>`:''}</div>`},
  {n:"عرض منتج",c:"1080×1080",cap:v=>`${v.name} 🔥\n${v.feat}\nالسعر ${v.price} ج.م بدل ${v.old}\n🚚 شحن لكل المحافظات · الدفع عند الاستلام\nاطلب دلوقتي من الرسائل`,
   h:v=>`${bg}<div class="p">${brand()}${IMG?`<div class="ph has"><img src="${IMG}" alt=""></div>`:`<div class="ph">صورة المنتج</div>`}<p class="mid">${v.name}</p><div style="display:flex;align-items:baseline;gap:3cqw;justify-content:space-between"><span class="price">${v.price} <small style="font-size:5cqw">EGP</small></span><span class="old">${v.old}</span></div></div>`},
  {n:"خصم",c:"1080×1080",cap:v=>`خصم ${v.pct}% على ${v.name} ⚡\nالعرض لحد يوم ${v.until}\nابعتلنا رسالة واحجز قطعتك`,
   h:v=>`${bg}<div class="p">${brand()}<div class="sp"></div><div class="pct">${v.pct}%</div><p class="big">خصم على ${v.name}</p><div class="sp"></div><span class="pill">لحد يوم ${v.until}</span></div>`},
- {n:"وصل حديثًا",c:"1080×1080",lite:1,cap:v=>`وصل حديثًا ✨ ${v.name}\n${v.feat}\nبـ ${v.price} ج.م`,
-  h:v=>`<div class="p">${brand('color:#111')}<div class="sp"></div><p class="mid" style="opacity:.75">وصل حديثًا</p><p class="big">${v.name}</p><p class="mid">${v.feat}</p><div class="sp"></div><span class="price">${v.price} EGP</span></div>`},
+ {n:"وصل حديثًا",c:"1080×1080",col:["#a6e632","#111111","#111111"],cap:v=>`وصل حديثًا ✨ ${v.name}\n${v.feat}\nبـ ${v.price} ج.م`,
+  h:v=>`<div class="p">${brand()}<div class="sp"></div><p class="mid" style="opacity:.75">وصل حديثًا</p><p class="big">${v.name}</p><p class="mid">${v.feat}</p><div class="sp"></div><span class="price">${v.price} EGP</span></div>`},
  {n:"نصيحة",c:"1080×1350",cap:v=>`نصيحة من AliMOB 💡\nحط الراوتر في مكان عالي ونص البيت، بعيد عن الحيطان والمعادن، والإشارة هتقوى في كل الأوض.\nسيّف البوست ده ✅`,
   h:v=>`${bg}<div class="p">${brand()}<div class="sp"></div><span class="pill">نصيحة</span><p class="big" style="margin-top:4cqw">إشارة النت ضعيفة؟</p><p class="mid" style="font-weight:400;opacity:.9">حط الراوتر في مكان عالي في نص البيت، بعيد عن الحيطان والمعادن.</p><div class="sp"></div><span class="tag">ALWAYS CONNECTED</span></div>`,r:"4/5"},
  {n:"ستوري",c:"1080×1920",st:1,cap:v=>`${v.name} بـ ${v.price} ج.م بس 🔥 اسحب لفوق أو ابعت رسالة`,
@@ -101,15 +120,24 @@ const T=[
  {n:"شكرًا لعملائنا",c:"1080×1080",cap:v=>`شكرًا لكل اللي وثق في AliMOB 💚\nطلبك بيوصل لحد باب البيت، والدفع عند الاستلام.`,
   h:v=>`<div class="p" style="align-items:center;justify-content:center;text-align:center"><svg viewBox="0 0 100 100" style="width:42cqw;height:42cqw"><use href="#mark"/></svg><p class="big" style="margin-top:3cqw">شكرًا إنك معانا</p><p class="mid" style="font-weight:400;opacity:.85">طلبك بيوصل لحد باب البيت</p><div style="height:5cqw"></div><span class="lat" style="font-size:7cqw">AliMOB</span><span class="tag" style="margin-top:2cqw">ALWAYS CONNECTED</span></div>`},
 ];
-const vals=()=>Object.fromEntries(['name','price','old','pct','feat','until'].map(k=>[k,esc($('#'+k).value.trim())]));
-const raw=()=>Object.fromEntries(['name','price','old','pct','feat','until'].map(k=>[k,$('#'+k).value.trim()]));
-let IMG='';
-const render=()=>{const v=vals();$('#grid').innerHTML=T.map((t,i)=>`<figure><div class="post${t.st?' st':''}${t.lite?' lite':''}" style="${t.r?'aspect-ratio:'+t.r:''}">${t.h(v)}</div><figcaption><span><b>${t.n}</b> · <span class="lat" style="font-family:inherit">${t.c}</span></span><button type="button" data-i="${i}">نسخ الكابشن</button></figcaption></figure>`).join('')};
+const vals=()=>Object.fromEntries(['name','price','old','pct','feat','until','phone'].map(k=>[k,esc($('#'+k).value.trim())]));
+const raw=()=>Object.fromEntries(['name','price','old','pct','feat','until','phone'].map(k=>[k,$('#'+k).value.trim()]));
+let IMG='',SEL=0;
+const C=T.map(t=>t.col||["#111111","#ffffff","#a6e632"]);
+try{const c=JSON.parse(localStorage.getItem('alimob-cols')||'null');if(c&&c.length===T.length)c.forEach((x,i)=>C[i]=x)}catch(e){}
+const sty=i=>`background:${C[i][0]};color:${C[i][1]};--g1:${C[i][2]};--pb:${C[i][0]}`;
+const render=()=>{const v=vals();$('#grid').innerHTML=T.map((t,i)=>`<figure class="${i===SEL?'sel':''}" data-f="${i}"><div class="post${t.st?' st':''}" style="${sty(i)};${t.r?'aspect-ratio:'+t.r:''}">${t.h(v)}</div><figcaption><span><b>${t.n}</b> · <span class="lat" style="font-family:inherit">${t.c}</span></span><button type="button" data-i="${i}">نسخ الكابشن</button></figcaption></figure>`).join('');
+ document.querySelectorAll('.post p,.post .price,.post .old,.post .pill,.post .pct').forEach(e=>e.contentEditable='true');syncCol()};
+const syncCol=()=>{[$('#cbg').value,$('#cink').value,$('#cacc').value]=C[SEL];$('#seln').textContent=T[SEL].n};
+const setCol=()=>{C[SEL]=[$('#cbg').value,$('#cink').value,$('#cacc').value];const f=document.querySelector(`[data-f="${SEL}"] .post`);if(f)f.style.cssText=sty(SEL)+(T[SEL].r?';aspect-ratio:'+T[SEL].r:'');try{localStorage.setItem('alimob-cols',JSON.stringify(C))}catch(e){}};
 const KEY='alimob-post';
 try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');for(const k in s){const e=document.getElementById(k);if(e)e.value=s[k]}}catch(e){}
 render();
 $('#img').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{IMG=r.result;render()};r.readAsDataURL(f)});
 $('#ed').addEventListener('input',()=>{render();try{localStorage.setItem(KEY,JSON.stringify(raw()))}catch(e){}});
+$('#col').addEventListener('input',setCol);
+$('#col').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;[$('#cbg').value,$('#cink').value,$('#cacc').value]=b.dataset.p.split(',');setCol()});
+$('#grid').addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(!f||e.target.closest('button'))return;const i=+f.dataset.f;if(i===SEL)return;document.querySelector('.sel')?.classList.remove('sel');f.classList.add('sel');SEL=i;syncCol()});
 $('#ed').addEventListener('submit',e=>e.preventDefault());
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1500)};
 $('#grid').addEventListener('click',async e=>{const b=e.target.closest('button[data-i]');if(!b)return;try{await navigator.clipboard.writeText(T[+b.dataset.i].cap(raw()));toast('اتنسخ ✓')}catch(_){toast('النسخ مش متاح هنا')}});
